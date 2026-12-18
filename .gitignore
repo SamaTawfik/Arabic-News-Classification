@@ -1,0 +1,13 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+data_out/
+training_runs/
+best_model/
+Khaleej/
+*.zip
+*.safetensors
+*.bin
+*.pt
+*.pth

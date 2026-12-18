@@ -1,0 +1,4 @@
+gradio>=5.49,<7
+torch>=2.6,<3
+transformers>=4.46,<6
+arabert>=1.0.1

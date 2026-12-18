@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="تصنيف الأخبار العربية باستخدام AraBERT">
+  <title>خبر | Arabic News Classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">خ</span>
+        <div><span class="brand-name">خبر</span><span class="brand-sub" lang="en" dir="ltr">Arabic News Classifier</span></div>
+      </div>
+      <span class="model-tag"><span class="status-dot"></span> AraBERT</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <h1>صنّف الأخبار العربية</h1>
+      <p>أدخل عنوان خبر أو نص مقال، واكتشف تصنيفه من بين سبعة موضوعات باستخدام نموذج AraBERT المدرب.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel editor" aria-labelledby="editor-heading">
+        <div class="panel-top">
+          <h2 id="editor-heading">الخبر</h2>
+          <span class="caption">نص باللغة العربية</span>
+        </div>
+        <form id="classify-form">
+          <label for="news-text" class="sr-only">نص الخبر</label>
+          <textarea id="news-text" name="text" maxlength="{{ max_characters }}" rows="9" placeholder="اكتب أو الصق الخبر هنا..."></textarea>
+          <div class="editor-footer">
+            <span id="character-count" class="caption" dir="ltr">0 / {{ max_characters }}</span>
+            <div class="actions">
+              <button type="button" class="button secondary" id="clear-button">مسح</button>
+              <button type="submit" class="button primary" id="classify-button">تصنيف الخبر <span aria-hidden="true">←</span></button>
+            </div>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+      <section class="panel result" aria-labelledby="result-heading">
+        <div class="panel-top">
+          <h2 id="result-heading">نتيجة التصنيف</h2>
+          <span class="caption" id="result-status">في انتظار الخبر</span>
+        </div>
+        <div id="result-pending" class="empty-state">
+          <div class="empty-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p>أدخل خبرًا ثم اضغط على «تصنيف الخبر» لعرض النتيجة.</p>
+        </div>
+        <div id="prediction" aria-live="polite" hidden>
+          <div class="result-label">التصنيف المتوقع</div>
+          <h3 id="category-ar"></h3>
+          <p id="category-en" dir="ltr"></p>
+          <div class="confidence">
+            <div class="confidence-heading"><span>درجة ثقة النموذج</span><strong id="confidence-value" dir="ltr"></strong></div>
+            <div class="meter" role="progressbar" aria-label="درجة ثقة النموذج" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="confidence-meter"><div id="confidence-fill"></div></div>
+            <p id="confidence-note" class="caption"></p>
+          </div>
+          <p class="result-advice" id="confidence-warning" hidden>درجة الثقة منخفضة؛ قد يكون الخبر متعلقًا بأكثر من موضوع.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="examples" aria-labelledby="examples-heading">
+      <div class="examples-heading">
+        <h2 id="examples-heading">جرّب مثالًا</h2>
+        <p>اختر تصنيفًا لإضافة عنوان تجريبي إلى حقل الخبر.</p>
+      </div>
+      <div class="topic-grid">
+        {% for en, ar in categories.items() %}
+        <button class="topic" type="button" data-category="{{ en }}"><span>{{ ar }}</span><span lang="en" dir="ltr">{{ en }}</span></button>
+        {% endfor %}
+      </div>
+    </section>
+    <aside class="info">
+      <strong>عن النموذج</strong>
+      <p>يحلّل AraBERT أول {{ max_length }} رمزًا (tokens) من النص. درجة الثقة هي درجة Softmax وليست ضمانًا لصحة التصنيف.</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner"><span>Project 4 · Arabic News Topic Classification</span><span>Fine-tuned AraBERT</span></div>
+  </footer>
+</body>
+</html>
